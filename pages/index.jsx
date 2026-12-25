@@ -5,7 +5,7 @@ import Icon from "@/components/icon";
 import Layout from "@/components/layout";
 import SponsorSection from "@/components/sponsorSection";
 import CompanySection from "@/components/companySection";
-import Timeline from "@/components/timeline";
+import RecruitingCard, { isTimelineClosed } from "@/components/recruitingCard";
 import CommunityImages from "@/components/communityImages";
 import loadStaticData from "@/shared/static";
 import Image from "next/image";
@@ -18,6 +18,7 @@ export default function Home({
   sponsors,
   projects,
   timeline,
+  timelineClosed,
   communityImages,
 }) {
   sponsors[0].tier = "MDST is made possible by our sponsors";
@@ -68,12 +69,12 @@ export default function Home({
           }`}
       >
         {timeline.show_on_homepage && (
-          <div className="bg-grey p-4 sm:p-8 rounded-lg">
-            <h2 className="text-3xl font-bold mb-4 gradient-text">
-              {timeline.title}
-            </h2>
-            <Timeline events={timeline.events} />
-          </div>
+          <RecruitingCard
+            timeline={timeline}
+            closedAtBuild={timelineClosed}
+            className="self-start"
+            titleClassName="gradient-text"
+          />
         )}
         <div className="lg:order-none order-first">
           <div className="xl:sticky top-24">
@@ -275,6 +276,13 @@ export async function getStaticProps() {
   const communityImages = loadStaticData("communityImages.json");
 
   return {
-    props: { companies, sponsors, projects, timeline, communityImages },
+    props: {
+      companies,
+      sponsors,
+      projects,
+      timeline,
+      timelineClosed: isTimelineClosed(timeline),
+      communityImages,
+    },
   };
 }

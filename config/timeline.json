@@ -1,6 +1,16 @@
 {
   "show_on_homepage": true,
   "title": "MDST F26 Recruitment Schedule",
+  "closes_at": "2026-09-21T23:59:59-04:00",
+  "closed": {
+    "title": "Fall 2026 applications are closed",
+    "message": "Thanks to everyone who applied. Winter recruiting dates go up here when they're set.",
+    "events": [],
+    "external": {
+      "name": "Join the mailing list to hear first",
+      "link": "https://docs.google.com/forms/d/e/1FAIpQLSeNcIjdh6cgWkx4_1AGifxNxMG_2DaX9UgjVXaRC-i2uE9dLA/viewform"
+    }
+  },
   "events": [
     {
       "title": "Mass Meeting",
